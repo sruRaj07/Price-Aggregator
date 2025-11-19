@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Live Token Prices — Demo</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="logo.png" alt="logo" class="brand-logo" />
+      <div class="brand-text">
+        <div class="title">Live Token Prices</div>
+        <div class="subtitle">Real-time aggregated demo</div>
+      </div>
+    </div>
+    <div class="controls">
+       <div id="status" class="status">connecting…</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="market-overview">
+      <div class="market-stats">
+        <div class="stat">
+          <div class="stat-label">Tracked</div>
+          <div id="trackedCount" class="stat-value">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Updated</div>
+          <div id="lastUpdated" class="stat-value">—</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tokensGrid" class="tokens-grid" aria-live="polite">
+      <!-- token cards inserted here by client.js -->
+    </section>
+
+    <footer class="footer">
+      <small>Demo • Data from Binance / CoinGecko / CoinCap • Not for trading</small>
+    </footer>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/client.js" type="module"></script>
+</body>
+</html>
