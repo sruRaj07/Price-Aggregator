@@ -6,6 +6,7 @@ import dotenv from 'dotenv';
 import { SimpleCache } from './cache.js';
 import { fetchCoinGecko, fetchCoinCap, fetchBinance } from './fetchers.js';
 import { mergeToken, diffTokens } from './aggregator.js';
+import { computePeriodMetrics, ensureHistory} from './utils.js';
 
 dotenv.config();
 

@@ -1,0 +1,17 @@
+app = "price-aggregator-sru"   # ← choose any UNIQUE name globally
+
+primary_region = "sin"         # or choose: bom, sin, fra, ord, syd, etc.
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "3000"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_start_machines = true
+  auto_stop_machines = true
+  min_machines_running = 1
+  processes = ["app"]
