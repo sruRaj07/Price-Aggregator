@@ -9,14 +9,21 @@
 <body>
   <header class="topbar">
     <div class="brand">
-      <img src="logo.png" alt="logo" class="brand-logo" />
+      <!-- using your uploaded logo file path -->
+      <img src="/mnt/data/logo.png" alt="Live Prices logo" class="brand-logo" />
       <div class="brand-text">
         <div class="title">Live Token Prices</div>
         <div class="subtitle">Real-time aggregated demo</div>
       </div>
     </div>
+
     <div class="controls">
-       <div id="status" class="status">connecting…</div>
+      <div class="period-selector" id="periodSelector" role="tablist" aria-label="Select period">
+        <button data-period="1h" class="period-btn">1H</button>
+        <button data-period="24h" class="period-btn active">24H</button>
+        <button data-period="7d" class="period-btn">7D</button>
+      </div>
+      <div id="status" class="status">connecting…</div>
     </div>
   </header>
 
@@ -34,14 +41,20 @@
       </div>
     </section>
 
-    <section id="tokensGrid" class="tokens-grid" aria-live="polite">
-      <!-- token cards inserted here by client.js -->
-    </section>
+    <section id="tokensGrid" class="tokens-grid" aria-live="polite"></section>
 
     <footer class="footer">
       <small>Demo • Data from Binance / CoinGecko / CoinCap • Not for trading</small>
     </footer>
   </main>
+
+  <!-- Modal container -->
+  <div id="tokenModal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-panel" id="modalPanel" role="dialog" aria-modal="true">
+      <!-- content injected by client.js -->
+    </div>
+  </div>
 
   <script src="/socket.io/socket.io.js"></script>
   <script src="/client.js" type="module"></script>

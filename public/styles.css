@@ -45,6 +45,15 @@ body{
 .btn:hover{filter:brightness(1.08)}
 .status{color:var(--muted);font-size:14px}
 
+/* period selector */
+.period-selector{ display:flex; gap:8px; align-items:center; }
+.period-btn{
+  background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted);
+  padding:6px 10px;border-radius:8px;font-weight:700;cursor:pointer;
+}
+.period-btn.active{ border-color: rgba(243,180,0,0.18); color:var(--accent); background: rgba(243,180,0,0.03); }
+
+
 /* container */
 .container{max-width:1100px;margin:0 auto}
 
@@ -115,6 +124,47 @@ body{
   .token-card{flex-direction:row; align-items:center}
 }
 
+/* modal */
+.modal { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; z-index: 1200; }
+.modal[aria-hidden="false"] { display: flex; }
+.modal-backdrop { position:absolute; inset:0; background:rgba(3,8,12,0.6); backdrop-filter: blur(4px); }
+.modal-panel {
+  position:relative; z-index:2;
+  width: min(880px, 95%);
+  max-height: 86vh;
+  overflow:auto;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  padding: 20px;
+  border:1px solid rgba(255,255,255,0.04);
+  box-shadow: 0 18px 50px rgba(0,0,0,0.6);
+}
+
+/* modal content layout */
+.modal-header { display:flex;align-items:center;gap:12px;margin-bottom:12px }
+.modal-header .icon{ width:54px;height:54px;border-radius:10px;overflow:hidden; }
+.modal-title { font-size:20px;font-weight:800; }
+.modal-sub { color:var(--muted); font-size:13px; margin-top:4px; }
+
+/* details rows */
+.details-grid{ display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-top:8px;}
+.detail { background: rgba(255,255,255,0.01); padding:10px;border-radius:8px; }
+.detail .label{ font-size:12px;color:var(--muted) }
+.detail .value{ font-weight:700;margin-top:6px; font-size:16px; }
+
+/* event badges inside modal */
+.event-badge { display:inline-block;padding:8px 12px;border-radius:10px;font-weight:700;font-size:13px; margin-top:10px;}
+.event-spike { background: rgba(255,162,0,0.08); color: #f3b400; border:1px solid rgba(243,180,0,0.12); }
+
+/* sparkline */
+.sparkline { width:100%; height:64px; background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent); border-radius:8px; padding:8px; display:flex; align-items:center; }
+.sparkline svg { width:100%; height:48px; display:block; }
+
+/* small list of recent updates */
+.recent-list { margin-top:12px; max-height:150px; overflow:auto; padding-right:6px; }
+.recent-item { display:flex; justify-content:space-between; gap:10px; padding:6px 0; border-bottom:1px dashed rgba(255,255,255,0.02); font-size:13px; color:var(--muted); }
+.recent-item strong{ color:#e6eef8 }
+
 /* flash animations */
 @keyframes flashUp {
   0% { box-shadow: 0 0 0 rgba(22,199,132,0.0); transform: scale(1) }
@@ -128,3 +178,44 @@ body{
 }
 .flash-up{ animation: flashUp .9s ease; }
 .flash-down{ animation: flashDown .9s ease; }
+
+
+/* In-card expanded view (inline sparkline + small recent list) */
+.token-card { cursor: pointer; position: relative; }
+.token-card .card-expanded {
+  margin-top: 12px;
+  display: none;
+  gap:12px;
+  align-items:center;
+  justify-content:space-between;
+}
+.token-card.expanded .card-expanded { display:flex; }
+
+.card-sparkline { width: 56%; height:56px; background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent); border-radius:8px; padding:8px; display:flex; align-items:center; }
+.card-sparkline svg { width:100%; height:40px; display:block; }
+
+.card-recent { width: 40%; max-height:56px; overflow:hidden; display:flex; flex-direction:column; gap:4px; padding-left:8px; }
+.card-recent .mini { font-size:12px; color:var(--muted); display:flex; justify-content:space-between; gap:8px; }
+
+.card-actions { position:absolute; right:12px; top:12px; display:flex; gap:8px; }
+.card-actions .details-btn {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.04);
+  color: var(--muted);
+  padding:6px 8px;
+  border-radius:8px;
+  font-size:12px;
+  cursor:pointer;
+}
+.card-actions .details-btn:hover { color: var(--accent); border-color: rgba(243,180,0,0.16); }
+
+/* Smaller sparkline stroke colors for in-card */
+.card-sparkline polyline { stroke: rgba(255,255,255,0.85); stroke-width:2; }
+
+/* period-change badge (on the right side of card) */
+.period-change { font-weight:700; margin-left:10px; font-size:13px; color:var(--muted); }
+
+/* Ensure local icons fit */
+.token-icon img { width:44px; height:44px; object-fit:contain; display:block; background:transparent; }
+
+/* If you add local icons folder, make sure it is served from /icons/* */
